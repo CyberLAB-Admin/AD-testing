@@ -8,12 +8,11 @@
 
     Profiles:
       1 - Clean baseline only
-      2 - Baseline + moderate misconfigurations (awareness)
+      2 - Baseline + moderate misconfigurations
       3 - Baseline + full attack-lab misconfigurations
 
     WARNING: This script is intended for lab/demo environments only.
              Do NOT run in production.
-
 #>
 
 # Ensure the ActiveDirectory module is available
@@ -45,104 +44,104 @@ $LabOuPaths = @(
     "Staging"
 )
 
-# Lab groups (we'll put them in OU=Groups,OU=CyberLAB,...)
+# Lab groups
 $LabGroups = @(
-    @{ Name = "IT Admins";                 Description = "IT administrators for CyberLAB"; },
-    @{ Name = "Helpdesk Tier 1";           Description = "Front-line helpdesk"; },
-    @{ Name = "Helpdesk Tier 2";           Description = "Escalation helpdesk"; },
-    @{ Name = "SecOps";                    Description = "Security operations team"; },
-    @{ Name = "HR Staff";                  Description = "HR staff"; },
-    @{ Name = "Finance Staff";             Description = "Finance staff"; },
-    @{ Name = "Local Admin - Workstations";Description = "Local admins on workstations"; },
-    @{ Name = "Local Admin - Servers";     Description = "Local admins on servers"; },
-    @{ Name = "Remote Access Users";       Description = "Users allowed remote access"; },
-    @{ Name = "All Staff";                 Description = "All staff"; },
-    @{ Name = "All Contractors";           Description = "All contractors"; },
-    @{ Name = "Service - SQL";             Description = "SQL service account group"; },
-    @{ Name = "Service - Backup";          Description = "Backup service account group"; }
+    @{ Name = "IT Admins";                  Description = "IT administrators for CyberLAB"; },
+    @{ Name = "Helpdesk Tier 1";            Description = "Front-line helpdesk"; },
+    @{ Name = "Helpdesk Tier 2";            Description = "Escalation helpdesk"; },
+    @{ Name = "SecOps";                     Description = "Security operations team"; },
+    @{ Name = "HR Staff";                   Description = "HR staff"; },
+    @{ Name = "Finance Staff";              Description = "Finance staff"; },
+    @{ Name = "Local Admin - Workstations"; Description = "Local admins on workstations"; },
+    @{ Name = "Local Admin - Servers";      Description = "Local admins on servers"; },
+    @{ Name = "Remote Access Users";        Description = "Users allowed remote access"; },
+    @{ Name = "All Staff";                  Description = "All staff"; },
+    @{ Name = "All Contractors";            Description = "All contractors"; },
+    @{ Name = "Service - SQL";              Description = "SQL service account group"; },
+    @{ Name = "Service - Backup";           Description = "Backup service account group"; }
 )
 
 # Lab users (personas)
 $LabUsers = @(
     @{
-        SamAccountName = "itadmin1";
-        GivenName      = "Alex";
-        Surname        = "Admin";
-        DisplayName    = "Alex Admin";
-        OuPath         = "Corp/Users/IT";
-        BaselineGroups = @("IT Admins", "All Staff");
+        SamAccountName   = "itadmin1";
+        GivenName        = "Alex";
+        Surname          = "Admin";
+        DisplayName      = "Alex Admin";
+        OuPath           = "Corp/Users/IT";
+        BaselineGroups   = @("IT Admins", "All Staff");
         IsServiceAccount = $false;
     },
     @{
-        SamAccountName = "helpdesk1";
-        GivenName      = "Sam";
-        Surname        = "Helpdesk";
-        DisplayName    = "Sam Helpdesk";
-        OuPath         = "Corp/Users/IT";
-        BaselineGroups = @("Helpdesk Tier 1", "All Staff");
+        SamAccountName   = "helpdesk1";
+        GivenName        = "Sam";
+        Surname          = "Helpdesk";
+        DisplayName      = "Sam Helpdesk";
+        OuPath           = "Corp/Users/IT";
+        BaselineGroups   = @("Helpdesk Tier 1", "All Staff");
         IsServiceAccount = $false;
     },
     @{
-        SamAccountName = "secops1";
-        GivenName      = "Casey";
-        Surname        = "Secops";
-        DisplayName    = "Casey SecOps";
-        OuPath         = "Corp/Users/IT";
-        BaselineGroups = @("SecOps", "All Staff");
+        SamAccountName   = "secops1";
+        GivenName        = "Casey";
+        Surname          = "Secops";
+        DisplayName      = "Casey SecOps";
+        OuPath           = "Corp/Users/IT";
+        BaselineGroups   = @("SecOps", "All Staff");
         IsServiceAccount = $false;
     },
     @{
-        SamAccountName = "hruser1";
-        GivenName      = "Hannah";
-        Surname        = "HR";
-        DisplayName    = "Hannah HR";
-        OuPath         = "Corp/Users/HR";
-        BaselineGroups = @("HR Staff", "All Staff");
+        SamAccountName   = "hruser1";
+        GivenName        = "Hannah";
+        Surname          = "HR";
+        DisplayName      = "Hannah HR";
+        OuPath           = "Corp/Users/HR";
+        BaselineGroups   = @("HR Staff", "All Staff");
         IsServiceAccount = $false;
     },
     @{
-        SamAccountName = "finuser1";
-        GivenName      = "Frank";
-        Surname        = "Finance";
-        DisplayName    = "Frank Finance";
-        OuPath         = "Corp/Users/Finance";
-        BaselineGroups = @("Finance Staff", "All Staff");
+        SamAccountName   = "finuser1";
+        GivenName        = "Frank";
+        Surname          = "Finance";
+        DisplayName      = "Frank Finance";
+        OuPath           = "Corp/Users/Finance";
+        BaselineGroups   = @("Finance Staff", "All Staff");
         IsServiceAccount = $false;
     },
     @{
-        SamAccountName = "intern1";
-        GivenName      = "Ivy";
-        Surname        = "Intern";
-        DisplayName    = "Ivy Intern";
-        OuPath         = "Corp/Users/Interns";
-        BaselineGroups = @("All Staff");
+        SamAccountName   = "intern1";
+        GivenName        = "Ivy";
+        Surname          = "Intern";
+        DisplayName      = "Ivy Intern";
+        OuPath           = "Corp/Users/Interns";
+        BaselineGroups   = @("All Staff");
         IsServiceAccount = $false;
     },
     @{
-        SamAccountName = "svc_sql";
-        GivenName      = "SQL";
-        Surname        = "Service";
-        DisplayName    = "SQL Service Account";
-        OuPath         = "Corp/ServiceAccounts";
-        BaselineGroups = @("Service - SQL");
+        SamAccountName   = "svc_sql";
+        GivenName        = "SQL";
+        Surname          = "Service";
+        DisplayName      = "SQL Service Account";
+        OuPath           = "Corp/ServiceAccounts";
+        BaselineGroups   = @("Service - SQL");
         IsServiceAccount = $true;
     },
     @{
-        SamAccountName = "svc_backup";
-        GivenName      = "Backup";
-        Surname        = "Service";
-        DisplayName    = "Backup Service Account";
-        OuPath         = "Corp/ServiceAccounts";
-        BaselineGroups = @("Service - Backup");
+        SamAccountName   = "svc_backup";
+        GivenName        = "Backup";
+        Surname          = "Service";
+        DisplayName      = "Backup Service Account";
+        OuPath           = "Corp/ServiceAccounts";
+        BaselineGroups   = @("Service - Backup");
         IsServiceAccount = $true;
     },
     @{
-        SamAccountName = "oldadmin";
-        GivenName      = "Olivia";
-        Surname        = "Oldadmin";
-        DisplayName    = "Olivia Old Admin";
-        OuPath         = "Legacy";
-        BaselineGroups = @("IT Admins", "All Staff");
+        SamAccountName   = "oldadmin";
+        GivenName        = "Olivia";
+        Surname          = "Oldadmin";
+        DisplayName      = "Olivia Old Admin";
+        OuPath           = "Legacy";
+        BaselineGroups   = @("IT Admins", "All Staff");
         IsServiceAccount = $false;
     }
 )
@@ -259,9 +258,9 @@ function Ensure-LabOuPath {
 
         try {
             if ($Credential) {
-                $ou = Get-ADOrganizationalUnit -Filter "distinguishedName -eq '$nextDn'" -Credential $Credential -ErrorAction SilentlyContinue
+                $ou = Get-ADOrganizationalUnit -Filter "DistinguishedName -eq '$nextDn'" -Credential $Credential -ErrorAction SilentlyContinue
             } else {
-                $ou = Get-ADOrganizationalUnit -Filter "distinguishedName -eq '$nextDn'" -ErrorAction SilentlyContinue
+                $ou = Get-ADOrganizationalUnit -Filter "DistinguishedName -eq '$nextDn'" -ErrorAction SilentlyContinue
             }
 
             if (-not $ou) {
@@ -300,28 +299,25 @@ function Ensure-LabGroups {
     foreach ($g in $Groups) {
         $name = $g.Name
         try {
+            # Look up by Name across the domain; more reliable than -Identity in this context
             if ($Credential) {
-                $existing = Get-ADGroup -Identity $name -Credential $Credential -ErrorAction SilentlyContinue
+                $existing = Get-ADGroup -Filter "Name -eq '$name'" -Credential $Credential -ErrorAction SilentlyContinue
             } else {
-                $existing = Get-ADGroup -Identity $name -ErrorAction SilentlyContinue
+                $existing = Get-ADGroup -Filter "Name -eq '$name'" -ErrorAction SilentlyContinue
             }
 
             if (-not $existing) {
                 Write-Info "Creating group: $name"
-                if ($Credential) {
-                    New-ADGroup -Name $name `
-                                -GroupScope Global `
-                                -GroupCategory Security `
-                                -Path $groupsOuDn `
-                                -Description $g.Description `
-                                -Credential $Credential | Out-Null
-                } else {
-                    New-ADGroup -Name $name `
-                                -GroupScope Global `
-                                -GroupCategory Security `
-                                -Path $groupsOuDn `
-                                -Description $g.Description | Out-Null
+                $params = @{
+                    Name          = $name
+                    GroupScope    = "Global"
+                    GroupCategory = "Security"
+                    Path          = $groupsOuDn
+                    Description   = $g.Description
                 }
+                if ($Credential) { $params.Credential = $Credential }
+
+                New-ADGroup @params | Out-Null
                 $Global:LabSummary.GroupsCreated++
             }
             else {
@@ -358,10 +354,10 @@ function Ensure-LabUsers {
     )
 
     foreach ($u in $Users) {
-        $sam = $u.SamAccountName
+        $sam       = $u.SamAccountName
         $ouRelPath = $u.OuPath
-        $ouDn = Ensure-LabOuPath -RelativePath $ouRelPath -RootOuName $RootOuName -DomainDn $DomainDn -Credential $Credential
-        $upn = "$sam@$DnsRoot"
+        $ouDn      = Ensure-LabOuPath -RelativePath $ouRelPath -RootOuName $RootOuName -DomainDn $DomainDn -Credential $Credential
+        $upn       = "$sam@$DnsRoot"
 
         try {
             if ($Credential) {
@@ -510,7 +506,7 @@ function Apply-Misconfigurations {
             } else {
                 Set-ADUser -Identity "oldadmin" -Enabled $false -ErrorAction SilentlyContinue
             }
-            # Ensure oldadmin is in Domain Admins as well
+
             if ($Credential) {
                 Add-ADGroupMember -Identity "Domain Admins" -Members "oldadmin" -Credential $Credential -ErrorAction SilentlyContinue
             } else {
@@ -566,7 +562,7 @@ Write-Info "Please enter domain credentials (ideally a domain admin account)."
 $cred = Get-Credential -Message "Enter domain admin credentials"
 
 # Get domain context
-$domain = Get-DomainContext -Credential $cred
+$domain  = Get-DomainContext -Credential $cred
 $domainDn = $domain.DistinguishedName
 $dnsRoot  = $domain.DNSRoot
 
@@ -589,16 +585,21 @@ Write-Host "Choose lab profile:" -ForegroundColor Cyan
 Write-Host "  1) Clean baseline only"
 Write-Host "  2) Baseline + moderate misconfigurations (awareness)"
 Write-Host "  3) Baseline + full attack-lab misconfigurations"
-$profileInput = Read-Host "Enter 1, 2 or 3 [default: 1]"
 
-if ([string]::IsNullOrWhiteSpace($profileInput)) {
-    $profileLevel = 1
-} else {
-    [void][int]::TryParse($profileInput, [ref]$profileLevel)
-    if ($profileLevel -lt 1 -or $profileLevel -gt 3) {
-        Write-WarnMsg "Invalid selection. Defaulting to profile 1 (clean baseline)."
-        $profileLevel = 1
+$profileInput  = Read-Host "Enter 1, 2 or 3 [default: 1]"
+# Initialise with safe default to avoid [ref] errors
+$profileLevel = 1
+
+if (-not [string]::IsNullOrWhiteSpace($profileInput)) {
+    $tmp = 0
+    if ([int]::TryParse($profileInput, [ref]$tmp)) {
+        $profileLevel = $tmp
     }
+}
+
+if ($profileLevel -lt 1 -or $profileLevel -gt 3) {
+    Write-WarnMsg "Invalid selection. Defaulting to profile 1 (clean baseline)."
+    $profileLevel = 1
 }
 
 Write-Host ""
